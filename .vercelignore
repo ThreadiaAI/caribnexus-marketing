@@ -1,11 +1,15 @@
-# The deploy failed on a 339 MB ProRes master in public/videos: Vercel's
+# The deploy once failed on a 339 MB ProRes master in public/videos: Vercel's
 # limit is 100 MB per file, and the CLI does NOT fall back to .gitignore —
 # with no .vercelignore it uploads everything beside the app.
 #
-# Nothing below is referenced by src/. The site's films stream from
-# media.caribnexusai.com, so public/videos is 403 MB of masters and
-# intermediates that no page asks for.
-public/videos/
+# Since 2026-12-19 the demo series and the walkthrough are served from
+# public/videos themselves (the media.caribnexusai.com bucket is gone), so
+# only the masters and intermediates stay out. Ignoring the whole folder here
+# silently 404'd every film while the pages, posters and build all looked fine.
+public/videos/*.mov
+public/videos/_*
+public/videos/introducing-caribbooks-final.mp4
+public/videos/introducing-caribbooks-trimmed.mp4
 
 # Source projects that live alongside the site and never ship with it:
 # Remotion renders, their caches, and the raw brand material.
