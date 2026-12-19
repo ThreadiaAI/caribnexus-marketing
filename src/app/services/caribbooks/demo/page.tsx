@@ -310,6 +310,7 @@ export default function DemoPage() {
   const source = {
     id: demo.id,
     hls: demo.hls,
+    mp4: demo.mp4,
     poster: demo.card ?? demo.poster,
     captions: demo.captions,
     chapters: demo.chaptersVtt,

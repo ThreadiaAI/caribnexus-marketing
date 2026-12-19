@@ -6,6 +6,9 @@ node_modules/
 .vercel
 .env*
 public/videos/*.mp4
+# ...except the walkthrough the demo page's VideoObject points at, and the
+# series under public/videos/series/, which is not matched by the line above.
+!public/videos/introducing-caribbooks.mp4
 public/videos/*.mov
 
 # Working artwork for social posts. These are 2MB generation intermediates

@@ -36,8 +36,10 @@ export type Demo = {
   subtitle: string;
   /** A sentence of context, shown beside the player on desktop. */
   blurb: string;
-  hls: string;
-  /** Progressive fallback for anything without Media Source Extensions. */
+  /** An HLS manifest, where a film has one. The series does not: it is eight
+   *  progressive files under public/, and the player takes whichever is set. */
+  hls?: string;
+  /** The progressive file. For the series it is the only source. */
   mp4?: string;
   /**
    * The film's own title card, for the deck.
@@ -93,7 +95,13 @@ export type Demo = {
   aspect: number;
 };
 
-const CDN = "https://media.caribnexusai.com/videos";
+/**
+ * The series is served from this site's own public/ folder (progressive MP4,
+ * faststart, so the player can seek before the file is down). It used to come
+ * from an S3 bucket behind media.caribnexusai.com as HLS; that bucket is gone
+ * with the old AWS account, and eight short films do not need a CDN of their own.
+ */
+const SERIES = "/videos/series";
 
 /**
  * Chapters for the dashboard film, taken from its own transcript so a marker
@@ -121,9 +129,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Introduction",
     blurb:
       "Who we are and what CaribBooks is — an AI bookkeeper that works entirely through WhatsApp.",
-    hls: `${CDN}/series/01-introduction/master.m3u8`,
-    mp4: `${CDN}/series/01-introduction.mp4`,
-    poster: `${CDN}/series/01-introduction.jpg`,
+    mp4: `${SERIES}/01-introduction.mp4`,
+    poster: `/series/01-introduction.jpg`,
     card: "/series/cards/01.jpg",
     chapters: [],
     orientation: "portrait",
@@ -136,9 +143,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "An example company",
     blurb:
       "UniCaribbean Gas Technicians — a refrigeration and air conditioning business in Montego Bay, and the chart of accounts CaribBooks built for it.",
-    hls: `${CDN}/series/02-an-example-company/master.m3u8`,
-    mp4: `${CDN}/series/02-an-example-company.mp4`,
-    poster: `${CDN}/series/02-an-example-company.jpg`,
+    mp4: `${SERIES}/02-an-example-company.mp4`,
+    poster: `/series/02-an-example-company.jpg`,
     card: "/series/cards/02.jpg",
     chapters: [],
     orientation: "portrait",
@@ -151,9 +157,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Text messages",
     blurb:
       "Post income and expenses in a sentence. It picks the account, keeps inventory out of expenses, and asks which card or cash it came from.",
-    hls: `${CDN}/series/03-text-messages/master.m3u8`,
-    mp4: `${CDN}/series/03-text-messages.mp4`,
-    poster: `${CDN}/series/03-text-messages.jpg`,
+    mp4: `${SERIES}/03-text-messages.mp4`,
+    poster: `/series/03-text-messages.jpg`,
     card: "/series/cards/03.jpg",
     chapters: [],
     orientation: "portrait",
@@ -166,9 +171,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Voice notes and estimates",
     blurb:
       "Speak it, in Patwa, at speed — a whole job in one breath, and an estimate prepared from it.",
-    hls: `${CDN}/series/04-voice-notes/master.m3u8`,
-    mp4: `${CDN}/series/04-voice-notes.mp4`,
-    poster: `${CDN}/series/04-voice-notes.jpg`,
+    mp4: `${SERIES}/04-voice-notes.mp4`,
+    poster: `/series/04-voice-notes.jpg`,
     card: "/series/cards/04.jpg",
     chapters: [],
     orientation: "portrait",
@@ -181,9 +185,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Receipts and images",
     blurb:
       "Snap a receipt. It reads the supplier, the total and the date — then asks which account paid, rather than guessing.",
-    hls: `${CDN}/series/05-receipts/master.m3u8`,
-    mp4: `${CDN}/series/05-receipts.mp4`,
-    poster: `${CDN}/series/05-receipts.jpg`,
+    mp4: `${SERIES}/05-receipts.mp4`,
+    poster: `/series/05-receipts.jpg`,
     card: "/series/cards/05.jpg",
     chapters: [],
     orientation: "portrait",
@@ -196,9 +199,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Reminders that check back",
     blurb:
       "Ask it to remind you about a deposit. It messages you at the time you said, and checks whether the money actually arrived.",
-    hls: `${CDN}/series/06-reminders/master.m3u8`,
-    mp4: `${CDN}/series/06-reminders.mp4`,
-    poster: `${CDN}/series/06-reminders.jpg`,
+    mp4: `${SERIES}/06-reminders.mp4`,
+    poster: `/series/06-reminders.jpg`,
     card: "/series/cards/06.jpg",
     chapters: [],
     orientation: "portrait",
@@ -211,9 +213,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "Preparing an invoice",
     blurb:
       "An approved estimate becomes an invoice, the deposit is released properly, and the books follow the job.",
-    hls: `${CDN}/series/07-invoices/master.m3u8`,
-    mp4: `${CDN}/series/07-invoices.mp4`,
-    poster: `${CDN}/series/07-invoices.jpg`,
+    mp4: `${SERIES}/07-invoices.mp4`,
+    poster: `/series/07-invoices.jpg`,
     card: "/series/cards/07.jpg",
     chapters: [],
     orientation: "portrait",
@@ -226,9 +227,8 @@ const ALL_FILMS: Demo[] = [
     subtitle: "The languages we speak",
     blurb:
       "English, Patois, Kreyol, French and Spanish — one assistant, nothing to switch. The thing software built abroad does not do.",
-    hls: `${CDN}/series/08-languages/master.m3u8`,
-    mp4: `${CDN}/series/08-languages.mp4`,
-    poster: `${CDN}/series/08-languages.jpg`,
+    mp4: `${SERIES}/08-languages.mp4`,
+    poster: `/series/08-languages.jpg`,
     card: "/series/cards/08.jpg",
     chapters: [],
     orientation: "portrait",
@@ -241,7 +241,10 @@ const ALL_FILMS: Demo[] = [
     subtitle: "What the accounting practice sees",
     blurb:
       "The other side of the same books. Every client, every transaction, and any of 11 reports — reviewed by the practice, not re-keyed by it.",
-    hls: `${CDN}/dashboard-hls/master.m3u8`,
+    // Held back: its only copy was the HLS set on the old media bucket, which
+    // went with the AWS account. Re-publish from a local file to list it again.
+    ready: false,
+    hls: "https://media.caribnexusai.com/videos/dashboard-hls/master.m3u8",
     poster: "/dashboard-poster.jpg",
     captions: "/dashboard-captions.vtt",
     chaptersVtt: "/dashboard-chapters.vtt",

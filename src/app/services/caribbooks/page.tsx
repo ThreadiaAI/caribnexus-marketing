@@ -32,7 +32,7 @@ export default function CaribBooksPage() {
               that shows the product working. */}
           <div className="flex mt-5 md:mt-0 md:items-end md:justify-end" style={{ gridColumn: "10 / 12" }}>
             <Link
-              href="https://media.caribnexusai.com"
+              href="/services/caribbooks/demo"
               className="text-[16px] md:text-[18px] font-semibold bg-gradient-to-r from-[#0077B6] via-[#00A859] to-[#FF5733] bg-clip-text text-transparent hover:opacity-80 transition-opacity"
             >
               View Demo Series →

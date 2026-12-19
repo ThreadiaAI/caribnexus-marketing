@@ -31,7 +31,8 @@ import "video.js/dist/video-js.css";
 
 export type DemoSource = {
   id: string;
-  hls: string;
+  /** The stream, where there is one; the series has none and plays the MP4 alone. */
+  hls?: string;
   /**
    * The progressive file, offered after the stream.
    *
@@ -90,10 +91,10 @@ type Props = {
   onMedia?: (el: HTMLVideoElement | null) => void;
 };
 
-/** HLS first, the progressive file behind it. */
+/** HLS first where there is one, the progressive file behind it. */
 function _sources(s: DemoSource) {
   return [
-    { src: s.hls, type: "application/x-mpegURL" },
+    ...(s.hls ? [{ src: s.hls, type: "application/x-mpegURL" }] : []),
     ...(s.mp4 ? [{ src: s.mp4, type: "video/mp4" }] : []),
   ];
 }
